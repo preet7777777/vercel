@@ -17,7 +17,7 @@ const PETALS = Array.from({ length: 14 }, (_, i) => {
   };
 });
 
-const HEARTS = Array.from({ length: 8 }, (_, i) => ({
+const HEARTS_DRIFT = Array.from({ length: 8 }, (_, i) => ({
   id: i,
   left: `${8 + Math.random() * 84}%`,
   size: 10 + Math.random() * 12,
@@ -25,6 +25,21 @@ const HEARTS = Array.from({ length: 8 }, (_, i) => ({
   delay: Math.random() * 20,
   opacity: 0.2 + Math.random() * 0.2,
 }));
+
+/* ─── Static butterflies placed along the heart outline ─── */
+function heartPoint(t: number, scale: number) {
+  const angle = t * 2 * Math.PI;
+  const x = 16 * Math.pow(Math.sin(angle), 3);
+  const y = -(13 * Math.cos(angle) - 5 * Math.cos(2 * angle) - 2 * Math.cos(3 * angle) - Math.cos(4 * angle));
+  return { x: x * scale, y: y * scale };
+}
+
+/* 10 butterflies evenly spaced around the heart */
+const HEART_BUTTERFLIES = Array.from({ length: 10 }, (_, i) => {
+  const t = i / 10;
+  const p = heartPoint(t, 12);
+  return { id: i, x: p.x, y: p.y };
+});
 
 export default function Home() {
   return (
@@ -51,39 +66,13 @@ export default function Home() {
         style={{ animation: "glow-ring 7s ease-in-out 1s infinite" }}
       />
 
-      {/* ── Flower corner decorations (actual PNGs) ── */}
-      <div className="pointer-events-none fixed top-0 left-0 z-10 w-[45vw] max-w-[320px] opacity-70">
-        <Image
-          src="/flowers-tl.png"
-          alt=""
-          width={640}
-          height={640}
-          className="w-full h-auto"
-          priority
-        />
-      </div>
-      <div className="pointer-events-none fixed bottom-0 right-0 z-10 w-[45vw] max-w-[320px] opacity-70">
-        <Image
-          src="/flowers-br.png"
-          alt=""
-          width={640}
-          height={640}
-          className="w-full h-auto"
-        />
-      </div>
-
-      {/* ── Scattered petals overlay (actual PNG) ── */}
+      {/* ── Scattered petals overlay ── */}
       <motion.div
-        className="pointer-events-none fixed inset-0 z-[5] opacity-25"
+        className="pointer-events-none fixed inset-0 z-[5] opacity-20"
         animate={{ y: [0, -15, 0], rotate: [0, 1, 0] }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
       >
-        <Image
-          src="/petals.png"
-          alt=""
-          fill
-          className="object-cover"
-        />
+        <Image src="/petals.png" alt="" fill className="object-cover" />
       </motion.div>
 
       {/* ── Emoji drifting petals ── */}
@@ -107,7 +96,7 @@ export default function Home() {
 
       {/* ── Drifting hearts ── */}
       <div className="pointer-events-none fixed inset-0 z-[15] overflow-hidden">
-        {HEARTS.map((h) => (
+        {HEARTS_DRIFT.map((h) => (
           <span
             key={`h${h.id}`}
             className="absolute text-[#b5465a]"
@@ -128,27 +117,11 @@ export default function Home() {
           MAIN CONTENT
          ══════════════════════════════════════ */}
       <div className="relative z-20 flex flex-col items-center justify-center text-center px-6 py-12 gap-5">
-        {/* Bouquet above the name */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.7, y: 30 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="w-[180px] sm:w-[220px] md:w-[260px]"
-          style={{ animation: "float 5s ease-in-out infinite" }}
-        >
-          <Image
-            src="/bouquet.png"
-            alt="Pink roses bouquet"
-            width={520}
-            height={520}
-            className="w-full h-auto drop-shadow-lg"
-            priority
-          />
-        </motion.div>
 
-        {/* Her name with an animated heart drawing around it */}
-        <div className="relative flex items-center justify-center">
-          {/* SVG heart that draws itself */}
+        {/* Heart + butterflies + name */}
+        <div className="relative flex items-center justify-center" style={{ minHeight: "300px", minWidth: "320px" }}>
+
+          {/* SVG heart outline */}
           <motion.svg
             viewBox="0 0 340 300"
             className="absolute w-[280px] sm:w-[380px] md:w-[500px] h-auto"
@@ -156,10 +129,9 @@ export default function Home() {
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
-            {/* Glow filter */}
             <defs>
               <filter id="heart-glow" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feGaussianBlur stdDeviation="5" result="blur" />
                 <feMerge>
                   <feMergeNode in="blur" />
                   <feMergeNode in="SourceGraphic" />
@@ -173,23 +145,40 @@ export default function Home() {
               strokeLinecap="round"
               filter="url(#heart-glow)"
               initial={{ pathLength: 0, opacity: 0 }}
-              animate={{ pathLength: 1, opacity: 0.7 }}
-              transition={{ duration: 2.5, delay: 0.8, ease: "easeInOut" }}
+              animate={{ pathLength: 1, opacity: 0.65 }}
+              transition={{ duration: 3, delay: 0.5, ease: "easeInOut" }}
             />
-            {/* Second trace with gold for shimmer */}
             <motion.path
               d="M170 265 C170 265, 30 190, 30 115 C30 60, 80 30, 125 50 C145 58, 160 75, 170 95 C180 75, 195 58, 215 50 C260 30, 310 60, 310 115 C310 190, 170 265, 170 265Z"
               stroke="#c9a84c"
               strokeWidth="1.5"
               strokeLinecap="round"
-              strokeDasharray="8 12"
+              strokeDasharray="6 10"
               initial={{ pathLength: 0, opacity: 0 }}
-              animate={{ pathLength: 1, opacity: 0.4 }}
-              transition={{ duration: 3, delay: 1.5, ease: "easeInOut" }}
+              animate={{ pathLength: 1, opacity: 0.35 }}
+              transition={{ duration: 3.5, delay: 1, ease: "easeInOut" }}
             />
           </motion.svg>
 
-          {/* Her name — centered inside the heart */}
+          {/* Static butterflies placed around the heart */}
+          {HEART_BUTTERFLIES.map((b) => (
+            <motion.span
+              key={`hb${b.id}`}
+              className="absolute text-lg sm:text-xl pointer-events-none"
+              style={{
+                top: "50%",
+                left: "50%",
+                transform: `translate(calc(-50% + ${b.x}px), calc(-50% + ${b.y}px))`,
+              }}
+              initial={{ opacity: 0, scale: 0 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 1 + b.id * 0.2 }}
+            >
+              🦋
+            </motion.span>
+          ))}
+
+          {/* Her name */}
           <motion.h1
             className="font-heading font-bold leading-[1.1] tracking-tight relative z-10"
             style={{
