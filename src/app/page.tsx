@@ -119,44 +119,38 @@ export default function Home() {
       <div className="relative z-20 flex flex-col items-center justify-center text-center px-6 py-12 gap-5">
 
         {/* Heart + butterflies + name */}
-        <div className="relative flex items-center justify-center" style={{ minHeight: "300px", minWidth: "320px" }}>
+        <div className="relative flex items-center justify-center w-[320px] h-[380px] sm:w-[420px] sm:h-[460px] md:w-[520px] md:h-[520px]">
 
-          {/* SVG heart outline */}
+          {/* Big filled gradient heart — centered behind name */}
           <motion.svg
-            viewBox="0 0 340 300"
-            className="absolute w-[280px] sm:w-[380px] md:w-[500px] h-auto"
-            style={{ top: "50%", left: "50%", transform: "translate(-50%, -50%)" }}
-            fill="none"
+            viewBox="0 0 512 512"
+            className="absolute inset-0 w-full h-full"
             xmlns="http://www.w3.org/2000/svg"
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 1.2, delay: 0.2, ease: "easeOut" }}
           >
             <defs>
-              <filter id="heart-glow" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="5" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
+              <radialGradient id="heart-fill" cx="50%" cy="40%" r="55%">
+                <stop offset="0%" stopColor="#f8c8d4" />
+                <stop offset="45%" stopColor="#f2a0b3" />
+                <stop offset="100%" stopColor="#e8768e" />
+              </radialGradient>
+              <linearGradient id="heart-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#c9a84c" />
+                <stop offset="50%" stopColor="#b5465a" />
+                <stop offset="100%" stopColor="#c9a84c" />
+              </linearGradient>
+              <filter id="heart-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="8" stdDeviation="18" floodColor="#b5465a" floodOpacity="0.2" />
               </filter>
             </defs>
-            <motion.path
-              d="M170 265 C170 265, 30 190, 30 115 C30 60, 80 30, 125 50 C145 58, 160 75, 170 95 C180 75, 195 58, 215 50 C260 30, 310 60, 310 115 C310 190, 170 265, 170 265Z"
-              stroke="#b5465a"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              filter="url(#heart-glow)"
-              initial={{ pathLength: 0, opacity: 0 }}
-              animate={{ pathLength: 1, opacity: 0.65 }}
-              transition={{ duration: 3, delay: 0.5, ease: "easeInOut" }}
-            />
-            <motion.path
-              d="M170 265 C170 265, 30 190, 30 115 C30 60, 80 30, 125 50 C145 58, 160 75, 170 95 C180 75, 195 58, 215 50 C260 30, 310 60, 310 115 C310 190, 170 265, 170 265Z"
-              stroke="#c9a84c"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeDasharray="6 10"
-              initial={{ pathLength: 0, opacity: 0 }}
-              animate={{ pathLength: 1, opacity: 0.35 }}
-              transition={{ duration: 3.5, delay: 1, ease: "easeInOut" }}
+            <path
+              d="M256 448 C256 448, 48 320, 48 192 C48 100, 128 48, 192 80 C224 96, 244 120, 256 148 C268 120, 288 96, 320 80 C384 48, 464 100, 464 192 C464 320, 256 448, 256 448Z"
+              fill="url(#heart-fill)"
+              stroke="url(#heart-stroke)"
+              strokeWidth="3"
+              filter="url(#heart-shadow)"
             />
           </motion.svg>
 
@@ -164,36 +158,31 @@ export default function Home() {
           {HEART_BUTTERFLIES.map((b) => (
             <motion.span
               key={`hb${b.id}`}
-              className="absolute text-lg sm:text-xl pointer-events-none"
+              className="absolute text-xl sm:text-2xl pointer-events-none z-30"
               style={{
-                top: "50%",
-                left: "50%",
-                transform: `translate(calc(-50% + ${b.x}px), calc(-50% + ${b.y}px))`,
+                top: `calc(45% + ${b.y * 1.4}px)`,
+                left: `calc(50% + ${b.x * 1.4}px)`,
               }}
               initial={{ opacity: 0, scale: 0 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 1 + b.id * 0.2 }}
+              transition={{ duration: 0.5, delay: 1.2 + b.id * 0.15 }}
             >
               🦋
             </motion.span>
           ))}
 
-          {/* Her name */}
+          {/* Her name — centered inside the heart */}
           <motion.h1
             className="font-heading font-bold leading-[1.1] tracking-tight relative z-10"
             style={{
-              fontSize: "clamp(3.2rem, 12vw, 8.5rem)",
-              background:
-                "linear-gradient(135deg, #b5465a 0%, #c9a84c 40%, #d4788a 70%, #b5465a 100%)",
-              backgroundSize: "200% auto",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-              animation: "shimmer 6s linear infinite",
+              fontSize: "clamp(2.8rem, 10vw, 7rem)",
+              color: "#3d2c2e",
+              textShadow: "0 2px 12px rgba(181,70,90,0.15)",
+              marginTop: "-20px",
             }}
-            initial={{ opacity: 0, y: 40, scale: 0.92 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0.3, ease: "easeOut" }}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.6, ease: "easeOut" }}
           >
             Kashvi
           </motion.h1>
