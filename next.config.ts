@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* Allow loading images from the public directory without strict dimension checks */
+  output: "export",
   images: {
-    unoptimized: false,
+    unoptimized: true,
   },
 };
 
