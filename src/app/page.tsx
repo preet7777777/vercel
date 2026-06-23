@@ -146,25 +146,69 @@ export default function Home() {
           />
         </motion.div>
 
-        {/* Her name — big shimmering gradient */}
-        <motion.h1
-          className="font-heading font-bold leading-[1.1] tracking-tight"
-          style={{
-            fontSize: "clamp(3.2rem, 12vw, 8.5rem)",
-            background:
-              "linear-gradient(135deg, #b5465a 0%, #c9a84c 40%, #d4788a 70%, #b5465a 100%)",
-            backgroundSize: "200% auto",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            backgroundClip: "text",
-            animation: "shimmer 6s linear infinite",
-          }}
-          initial={{ opacity: 0, y: 40, scale: 0.92 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 1.2, delay: 0.3, ease: "easeOut" }}
-        >
-          Kashvi
-        </motion.h1>
+        {/* Her name with an animated heart drawing around it */}
+        <div className="relative flex items-center justify-center">
+          {/* SVG heart that draws itself */}
+          <motion.svg
+            viewBox="0 0 340 300"
+            className="absolute w-[280px] sm:w-[380px] md:w-[500px] h-auto"
+            style={{ top: "50%", left: "50%", transform: "translate(-50%, -50%)" }}
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            {/* Glow filter */}
+            <defs>
+              <filter id="heart-glow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <motion.path
+              d="M170 265 C170 265, 30 190, 30 115 C30 60, 80 30, 125 50 C145 58, 160 75, 170 95 C180 75, 195 58, 215 50 C260 30, 310 60, 310 115 C310 190, 170 265, 170 265Z"
+              stroke="#b5465a"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              filter="url(#heart-glow)"
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={{ pathLength: 1, opacity: 0.7 }}
+              transition={{ duration: 2.5, delay: 0.8, ease: "easeInOut" }}
+            />
+            {/* Second trace with gold for shimmer */}
+            <motion.path
+              d="M170 265 C170 265, 30 190, 30 115 C30 60, 80 30, 125 50 C145 58, 160 75, 170 95 C180 75, 195 58, 215 50 C260 30, 310 60, 310 115 C310 190, 170 265, 170 265Z"
+              stroke="#c9a84c"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeDasharray="8 12"
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={{ pathLength: 1, opacity: 0.4 }}
+              transition={{ duration: 3, delay: 1.5, ease: "easeInOut" }}
+            />
+          </motion.svg>
+
+          {/* Her name — centered inside the heart */}
+          <motion.h1
+            className="font-heading font-bold leading-[1.1] tracking-tight relative z-10"
+            style={{
+              fontSize: "clamp(3.2rem, 12vw, 8.5rem)",
+              background:
+                "linear-gradient(135deg, #b5465a 0%, #c9a84c 40%, #d4788a 70%, #b5465a 100%)",
+              backgroundSize: "200% auto",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
+              animation: "shimmer 6s linear infinite",
+            }}
+            initial={{ opacity: 0, y: 40, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.3, ease: "easeOut" }}
+          >
+            Kashvi
+          </motion.h1>
+        </div>
 
         {/* I love you */}
         <motion.p
