@@ -6,37 +6,26 @@ const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600", "700"],
 });
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
-  weight: ["300", "400", "500", "600"],
+  weight: ["300", "400"],
 });
 
 export const metadata: Metadata = {
-  title: "Kashvi & Preet — Forever Starts Now",
-  description:
-    "A love letter written in code. Celebrating the day we chose each other — 22 June 2026.",
-  openGraph: {
-    title: "Kashvi & Preet — Forever Starts Now",
-    description: "A love letter written in code.",
-    type: "website",
-  },
+  title: "Kashvi ♥",
+  description: "For you, always.",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${playfair.variable} ${inter.variable} antialiased`}
-    >
+    <html lang="en" className={`${playfair.variable} ${inter.variable} antialiased`}>
       <body className="min-h-screen">{children}</body>
     </html>
   );
