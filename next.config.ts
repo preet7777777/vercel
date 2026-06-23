@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  /* Allow loading images from the public directory without strict dimension checks */
+  images: {
+    unoptimized: false,
+  },
 };
 
 export default nextConfig;
